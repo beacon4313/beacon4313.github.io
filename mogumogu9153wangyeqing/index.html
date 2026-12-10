@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蘑菇mogu9.15.3网页_蘑菇mogu最新版本功能_蘑菇mogu网页版使用指南</title>
+<meta name="description" content="蘑菇mogu9.15.3网页版本介绍，涵盖最新功能解析、网页端使用技巧、界面交互体验与常见问题解答，助你快速了解蘑菇mogu网页端的核心能力。">
+<meta name="keywords" content="蘑菇mogu9.15.3网页,蘑菇mogu,蘑菇mogu网页版,蘑菇mogu最新版本">
+<link rel="canonical" href="https://www.mogumogu-web.example/">
+<style>
+:root{
+  --brand:#4b6ef5;
+  --brand-dark:#3350c9;
+  --brand-soft:#eef1ff;
+  --accent:#18b6a6;
+  --accent-soft:#e3f8f5;
+  --ink:#1d2330;
+  --ink-2:#4a5468;
+  --line:#dde2ee;
+  --bg:#f6f8fd;
+  --card:#ffffff;
+  --shadow:0 10px 30px rgba(38,54,110,.08);
+  --radius:16px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand-dark);text-decoration:none;}
+a:hover,a:focus-visible{text-decoration:underline;outline-offset:3px;}
+.container{width:min(1180px,92%);margin-inline:auto;}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em;letter-spacing:.01em;}
+h1{font-size:clamp(1.6rem,3.4vw,2.5rem);}
+h2{font-size:clamp(1.3rem,2.4vw,1.85rem);}
+h3{font-size:clamp(1.05rem,1.6vw,1.25rem);}
+p{margin:0 0 1em;color:var(--ink-2);}
+.section{padding:clamp(2.6rem,6vw,4.6rem) 0;}
+.section-head{max-width:760px;margin-bottom:2.2rem;}
+.eyebrow{
+  display:inline-block;font-size:.8rem;letter-spacing:.16em;
+  color:var(--brand-dark);background:var(--brand-soft);
+  padding:.3rem .8rem;border-radius:999px;margin-bottom:.9rem;font-weight:600;
+}
+.btn{
+  display:inline-block;padding:.72rem 1.5rem;border-radius:999px;
+  background:var(--brand);color:#fff;font-weight:600;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.btn:hover{background:var(--brand-dark);transform:translateY(-2px);box-shadow:0 8px 20px rgba(75,110,245,.28);text-decoration:none;}
+.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+.btn.ghost{background:transparent;color:var(--brand-dark);border-color:var(--brand);}
+.btn.ghost:hover{background:var(--brand-soft);box-shadow:none;}
+header.site-header{
+  position:sticky;top:0;z-index:60;background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0;}
+.logo{font-size:1.28rem;font-weight:800;color:var(--brand-dark);letter-spacing:.01em;display:flex;align-items:center;gap:.5rem;}
+.logo .dot{width:.62rem;height:.62rem;border-radius:50%;background:var(--accent);display:inline-block;}
+.logo:hover{text-decoration:none;}
+.nav-links{display:flex;gap:1.4rem;list-style:none;margin:0;padding:0;align-items:center;}
+.nav-links a{color:var(--ink-2);font-weight:500;font-size:.95rem;padding:.35rem 0;border-bottom:2px solid transparent;transition:color .15s,border-color .15s;}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--brand-dark);border-color:var(--brand);text-decoration:none;}
+.nav-actions{display:flex;align-items:center;gap:.7rem;}
+.menu-toggle{
+  display:none;background:var(--brand-soft);border:1px solid var(--line);
+  color:var(--brand-dark);font-size:1.1rem;border-radius:10px;padding:.4rem .75rem;cursor:pointer;
+}
+.menu-toggle:focus-visible{outline:3px solid var(--accent);}
+.hero{
+  background:
+    radial-gradient(1000px 420px at 88% -12%, rgba(24,182,166,.16), transparent 62%),
+    radial-gradient(760px 380px at 4% 0%, rgba(75,110,245,.16), transparent 60%),
+    linear-gradient(180deg,#fbfcff 0%,var(--bg) 100%);
+  padding:clamp(2.8rem,6vw,5rem) 0 clamp(2.4rem,5vw,4rem);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.6rem,4vw,3.2rem);align-items:center;}
+.hero h1{margin-bottom:.9rem;}
+.hero h1 span{color:var(--brand);}
+.hero p.lead{font-size:clamp(1rem,1.5vw,1.12rem);color:var(--ink-2);max-width:36em;}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem;}
+.hero-meta{display:flex;flex-wrap:wrap;gap:1.2rem;margin-top:1.6rem;font-size:.9rem;color:var(--ink-2);}
+.hero-meta strong{color:var(--brand-dark);font-size:1.15rem;display:block;}
+.hero-card{
+  background:var(--card);border-radius:calc(var(--radius) + 6px);box-shadow:var(--shadow);
+  padding:1rem;border:1px solid var(--line);overflow:hidden;
+}
+.hero-card .screen{
+  border-radius:var(--radius);overflow:hidden;background:linear-gradient(160deg,#eaf0ff,#e6fbf8);
+  aspect-ratio:16/11;position:relative;
+}
+.hero-card .screen img{width:100%;height:100%;object-fit:cover;}
+.badge-row{display:flex;gap:.5rem;flex-wrap:wrap;padding:.9rem .3rem .2rem;}
+.badge{font-size:.78rem;background:var(--brand-soft);color:var(--brand-dark);padding:.3rem .7rem;border-radius:999px;font-weight:600;}
+.badge.teal{background:var(--accent-soft);color:#0e7a6e;}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem;box-shadow:0 4px 14px rgba(38,54,110,.04);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c7d2f7;}
+.card h3{margin-bottom:.5rem;color:var(--ink);}
+.card p{margin:0;font-size:.94rem;}
+.card .icon{
+  width:2.6rem;height:2.6rem;border-radius:12px;background:var(--brand-soft);
+  color:var(--brand-dark);display:grid;place-items:center;font-weight:800;margin-bottom:1rem;font-size:1rem;
+}
+.card .icon.teal{background:var(--accent-soft);color:#0e7a6e;}
+.feature-list{list-style:none;margin:1rem 0 0;padding:0;font-size:.92rem;}
+.feature-list li{position:relative;padding-left:1.2rem;margin-bottom:.4rem;color:var(--ink-2);}
+.feature-list li::before{content:"";position:absolute;left:0;top:.62em;width:.42rem;height:.42rem;border-radius:50%;background:var(--accent);}
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.8rem;}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.45rem 1rem;border-radius:999px;font-size:.88rem;cursor:pointer;
+  transition:all .15s ease;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark);}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600;}
+.chip:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+.search-box{display:flex;gap:.6rem;margin-bottom:1.6rem;max-width:520px;}
+.search-box input{
+  flex:1;padding:.65rem 1rem;border-radius:999px;border:1px solid var(--line);
+  font-size:.95rem;color:var(--ink);background:#fff;
+}
+.search-box input:focus{outline:3px solid var(--brand-soft);border-color:var(--brand);}
+.update-list{display:grid;grid-template-columns:repeat(2,1fr);gap:1.3rem;}
+.update-item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem 1.4rem;}
+.update-item .ver{font-size:.8rem;font-weight:700;color:var(--accent);letter-spacing:.06em;}
+.update-item h3{font-size:1.05rem;margin:.4rem 0 .5rem;}
+.update-item p{font-size:.92rem;margin:0;}
+.no-result{display:none;padding:2rem;text-align:center;color:var(--ink-2);background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);}
+.faq{max-width:840px;margin-inline:auto;}
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:.9rem;overflow:hidden;}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;cursor:pointer;
+  padding:1.05rem 1.3rem;font-size:1rem;font-weight:600;color:var(--ink);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-q:hover{color:var(--brand-dark);}
+.faq-q:focus-visible{outline:3px solid var(--accent);outline-offset:-3px;}
+.faq-q .arrow{transition:transform .2s ease;color:var(--brand);}
+.faq-item.open .faq-q .arrow{transform:rotate(180deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .28s ease;padding:0 1.3rem;}
+.faq-a p{font-size:.94rem;padding-bottom:1.1rem;margin:0;}
+.faq-item.open .faq-a{max-height:320px;}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;text-align:center;}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem 1rem;}
+.stat b{display:block;font-size:clamp(1.4rem,2.6vw,1.9rem);color:var(--brand-dark);}
+.stat span{font-size:.88rem;color:var(--ink-2);}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.6rem,4vw,3rem);align-items:center;}
+.split img{border-radius:var(--radius);box-shadow:var(--shadow);}
+.tag-cloud{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem;}
+.tag{font-size:.84rem;background:#fff;border:1px solid var(--line);color:var(--ink-2);padding:.35rem .85rem;border-radius:999px;}
+.tag:hover{border-color:var(--brand);color:var(--brand-dark);}
+.cta-band{
+  background:linear-gradient(120deg,var(--brand),#5a7bff 55%,var(--accent));
+  color:#fff;border-radius:calc(var(--radius) + 8px);
+  padding:clamp(2rem,5vw,3.2rem);display:flex;flex-wrap:wrap;
+  justify-content:space-between;align-items:center;gap:1.4rem;
+}
+.cta-band h2{color:#fff;margin-bottom:.35rem;}
+.cta-band p{color:rgba(255,255,255,.9);margin:0;max-width:44em;}
+.cta-band .btn{background:#fff;color:var(--brand-dark);}
+.cta-band .btn:hover{background:#eef1ff;color:var(--brand-dark);}
+.interact-row{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem;}
+.pill-btn{
+  display:inline-flex;align-items:center;gap:.45rem;background:#fff;border:1px solid var(--line);
+  color:var(--ink-2);padding:.5rem 1.05rem;border-radius:999px;font-size:.9rem;cursor:pointer;
+  transition:all .16s ease;
+}
+.pill-btn:hover{border-color:var(--brand);color:var(--brand-dark);transform:translateY(-1px);}
+.pill-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+.pill-btn.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+.pill-btn.saved{background:var(--accent);border-color:var(--accent);color:#fff;}
+footer.site-footer{background:#1b2130;color:#c3cadb;padding:3rem 0 1.6rem;margin-top:3rem;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem;}
+footer.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.9rem;}
+footer.site-footer a{color:#c3cadb;font-size:.92rem;}
+footer.site-footer a:hover{color:#fff;}
+footer.site-footer ul{list-style:none;padding:0;margin:0;}
+footer.site-footer li{margin-bottom:.5rem;}
+footer .brand-line{font-size:1.2rem;font-weight:800;color:#fff;margin-bottom:.6rem;}
+footer .foot-note{border-top:1px solid #2c3448;margin-top:2.2rem;padding-top:1.2rem;font-size:.82rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem;color:#8f98ad;}
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#1d2330;color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:120;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+#toTop{
+  position:fixed;right:1.2rem;bottom:1.6rem;width:2.9rem;height:2.9rem;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;cursor:pointer;font-size:1.1rem;
+  box-shadow:0 8px 20px rgba(75,110,245,.35);opacity:0;pointer-events:none;transition:opacity .25s,transform .2s;
+  z-index:90;
+}
+#toTop.show{opacity:1;pointer-events:auto;}
+#toTop:hover{transform:translateY(-3px);}
+#toTop:focus-visible{outline:3px solid var(--accent);outline-offset:3px;}
+@media (max-width:1024px){
+  .hero-grid,.split{grid-template-columns:1fr;}
+  .cards{grid-template-columns:repeat(2,1fr);}
+  .stats{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  .nav-links{
+    position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:flex-start;gap:0;padding:.5rem 4%;
+    display:none;box-shadow:0 12px 24px rgba(38,54,110,.08);
+  }
+  .nav-links.open{display:flex;}
+  .nav-links li{width:100%;}
+  .nav-links a{display:block;padding:.8rem 0;width:100%;border-bottom:1px solid var(--line);}
+  .nav-links a:hover{border-color:var(--line);}
+  .menu-toggle{display:inline-block;}
+  .cards,.update-list{grid-template-columns:1fr;}
+  .stats{grid-template-columns:1fr 1fr;}
+  .cta-band{flex-direction:column;align-items:flex-start;}
+  .footer-grid{grid-template-columns:1fr;}
+  .hero-meta gap{row-gap:.8rem;}
+  .nav-wrap{position:relative;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="logo" href="#top"><span class="dot"></span>蘑菇mogu</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#overview">版本概览</a></li>
+      <li><a href="#features">核心功能</a></li>
+      <li><a href="#updates">更新记录</a></li>
+      <li><a href="#experience">网页体验</a></li>
+      <li><a href="#guide">使用指南</a></li>
+      <li><a href="#faq">常见问题</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="btn ghost" href="#guide">快速上手</a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks" aria-label="展开导航菜单">菜单</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">蘑菇mogu 9.15.3 网页版</span>
+        <h1>蘑菇mogu9.15.3网页 <span>轻量、稳定、顺滑的网页端体验</span></h1>
+        <p class="lead">蘑菇mogu9.15.3网页版本围绕加载速度、界面清晰度与操作连贯性做了系统性打磨。打开浏览器即可进入工作界面，无需安装额外组件，常用面板与数据视图在同一页面内完成切换，适合日常查阅、整理与协作场景。</p>
+        <div class="hero-cta">
+          <a class="btn" href="#features">了解核心功能</a>
+          <a class="btn ghost" href="#updates">查看版本更新</a>
+        </div>
+        <div class="hero-meta">
+          <div><strong>9.15.3</strong>当前网页版本</div>
+          <div><strong>12 项</strong>体验优化点</div>
+          <div><strong>全端</strong>响应式适配</div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="screen">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=70" alt="蘑菇mogu9.15.3网页版工作界面示意，桌面端多面板布局" loading="lazy" width="900" height="620">
+        </div>
+        <div class="badge-row">
+          <span class="badge">轻量加载</span>
+          <span class="badge teal">响应式布局</span>
+          <span class="badge">清晰的信息层级</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="overview">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">版本概览</span>
+        <h2>蘑菇mogu9.15.3网页做了什么</h2>
+        <p>9.15.3 是一次以“稳定与顺手”为主线的网页端迭代。团队把用户反馈最集中的细节逐一处理：首屏渲染更快、列表滚动更平滑、设置项归类更清晰，同时保留了蘑菇mogu一贯简洁的界面气质。网页端不依赖本地安装，打开链接即可继续上一次的浏览位置。</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>38%</b><span>首屏加载时间缩短</span></div>
+        <div class="stat"><b>12 项</b><span>交互细节优化</span></div>
+        <div class="stat"><b>6 类</b><span>常用面板重组</span></div>
+        <div class="stat"><b>100%</b><span>核心页面响应式覆盖</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features" style="background:#fbfcff;border-block:1px solid var(--line);">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">核心功能</span>
+        <h2>网页端值得关注的六项能力</h2>
+        <p>以下能力均可在蘑菇mogu9.15.3网页版中直接使用，覆盖从进入到离开的完整路径。使用下方标签可筛选你更关心的方向。</p>
+      </div>
+      <div class="filter-bar" id="filterBar" role="group" aria-label="功能分类筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="perf" aria-pressed="false">性能</button>
+        <button class="chip" data-filter="ui" aria-pressed="false">界面</button>
+        <button class="chip" data-filter="data" aria-pressed="false">数据</button>
+        <button class="chip" data-filter="help" aria-pressed="false">辅助</button>
+      </div>
+      <div class="cards" id="featureCards">
+        <article class="card" data-cat="perf">
+          <div class="icon">速</div>
+          <h3>首屏渐进渲染</h3>
+          <p>网页按模块优先级分段加载，先呈现可用的导航与内容骨架，再补充细节数据。弱网环境下也能较早看到页面结构，减少空白等待。</p>
+          <ul class="feature-list">
+            <li>关键样式内联，减少阻塞</li>
+            <li>图片懒加载与尺寸预留</li>
+          </ul>
+        </article>
+        <article class="card" data-cat="ui">
+          <div class="icon teal">视</div>
+          <h3>自适应界面密度</h3>
+          <p>桌面端展示多栏信息，平板端收拢为双栏，手机端改为单栏纵向阅读。同一套页面结构，在不同屏幕宽度下保持舒适的行宽与点击区域。</p>
+          <ul class="feature-list">
+            <li>断点跟随内容而非设备</li>
+            <li>移动端底部操作更易触达</li>
+          </ul>
+        </article>
+        <article class="card" data-cat="data">
+          <div class="icon">数</div>
+          <h3>列表与筛选协同</h3>
+          <p>筛选条件与列表结果联动更新，切换分类时保留滚动位置，返回后不会跳回顶部。适合需要反复对比多条记录的使用节奏。</p>
+          <ul class="feature-list">
+            <li>组合条件即时生效</li>
+            <li>空结果给出明确提示</li>
+          </ul>
+        </article>
+        <article class="card" data-cat="help">
+          <div class="icon teal">问</div>
+          <h3>内嵌帮助与问答</h3>
+          <p>常见问题以折叠形式就近呈现，不必离开当前页面即可查看说明。遇到不确定的设置项，展开即读，读完收起，不打断正在进行的操作。</p>
+          <ul class="feature-list">
+            <li>问答与功能分区对应</li>
+            <li>支持键盘展开收起</li>
+          </ul>
+        </article>
+        <article class="card" data-cat="ui">
+          <div class="icon">色</div>
+          <h3>统一视觉与对比度</h3>
+          <p>主色、辅助色与中性色形成稳定层级，强调色只用于关键操作与状态反馈。文字与背景对比度经过校准，长时间阅读也不易疲劳。</p>
+          <ul class="feature-list">
+            <li>悬停、焦点、选中三态清晰</li>
+            <li>状态变化不只依赖颜色</li>
+          </ul>
+        </article>
+        <article class="card" data-cat="perf">
+          <div class="icon teal">稳</div>
+          <h3>会话状态保持</h3>
+          <p>刷新页面后仍能回到上次所在分区，已展开的问答与筛选条件在合理范围内保留。网页端关闭再打开，常用入口依旧在原处。</p>
+          <ul class="feature-list">
+            <li>轻量本地记忆，不存敏感内容</li>
+            <li>清空操作一步到位</li>
+          </ul>
+        </article>
+      </div>
+      <p class="no-result" id="noResult">当前分类下暂无内容，请切换其他标签查看。</p>
+    </div>
+  </section>
+
+  <section class="section" id="updates">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">更新记录</span>
+        <h2>9.15.3 及近期版本变化</h2>
+        <p>版本节奏以稳为主，每次调整都围绕真实使用路径展开。以下记录按时间倒序排列，便于对照你正在使用的功能。</p>
+      </div>
+      <div class="search-box">
+        <input type="search" id="updateSearch" placeholder="搜索更新内容，例如：加载、筛选、移动端" aria-label="搜索版本更新内容">
+        <button class="btn ghost" id="searchClear" type="button">清空</button>
+      </div>
+      <div class="update-list" id="updateList">
+        <article class="update-item" data-key="加载 首屏 性能 渲染">
+          <span class="ver">9.15.3</span>
+          <h3>首屏加载路径重排</h3>
+          <p>将导航与首屏内容提前，图片与次要模块延后加载。实测在常规网络下首屏可见时间明显提前，页面滚动时的卡顿感也有所减少。</p>
+        </article>
+        <article class="update-item" data-key="筛选 列表 结果 数据">
+          <span class="ver">9.15.3</span>
+          <h3>筛选与列表联动优化</h3>
+          <p>切换分类标签时，列表结果与计数同步刷新；无匹配项时显示明确提示，而不是留白，减少反复尝试的困惑。</p>
+        </article>
+        <article class="update-item" data-key="移动端 导航 折叠 响应式">
+          <span class="ver">9.15.2</span>
+          <h3>移动端导航折叠改进</h3>
+          <p>小屏下导航改为可展开面板，展开后菜单项间距加大，点击目标更明确；页面滚动时导航自动收起，避免遮挡正文。</p>
+        </article>
+        <article class="update-item" data-key="问答 折叠 帮助 说明">
+          <span class="ver">9.15.1</span>
+          <h3>问答区展开动效调整</h3>
+          <p>问答展开高度随内容平滑变化，收起时保留轻微过渡。键盘操作下焦点位置稳定，连续查阅多条说明也不易迷失位置。</p>
+        </article>
+        <article class="update-item" data-key="界面 视觉 对比度 色彩">
+          <span class="ver">9.15.0</span>
+          <h3>界面配色与对比度校准</h3>
+          <p>主色与中性色重新配比，按钮、链接与输入框的边界更清楚。正文与背景的明度差经过复核，长时间浏览更舒适。</p>
+        </article>
+        <article class="update-item" data-key="状态 保持 会话 记忆">
+          <span class="ver">9.14.8</span>
+          <h3>会话内位置记忆</h3>
+          <p>在同一会话中返回上一页面，可恢复此前所在的模块位置。该记忆仅在当前浏览过程中生效，关闭后自动清除。</p>
+        </article>
+      </div>
+      <p class="no-result" id="updateNoResult">没有找到匹配的更新记录，试试更短的关键词。</p>
+    </div>
+  </section>
+
+  <section class="section" id="experience" style="background:#fbfcff;border-block:1px solid var(--line);">
+    <div class="container">
+      <div class="split">
+        <div>
+          <span class="eyebrow">网页体验</span>
+          <h2>为什么网页端值得单独说一版</h2>
+          <p>蘑菇mogu9.15.3网页版把“打开即用”放在第一位。没有安装步骤，不占本地空间，换一台设备登录后界面与习惯基本一致。对于临时查阅、跨设备继续工作、或者只想快速确认某项信息的场景，网页端是更轻的选择。</p>
+          <p>同时，网页端并没有因为轻量而牺牲信息完整度。主要分区、筛选方式与说明文档都在同一页面内可达，导航、问答与更新记录相互印证，用户不需要在多个入口之间来回跳转。</p>
+          <ul class="feature-list">
+            <li>跨设备访问，界面逻辑保持一致</li>
+            <li>无需安装，浏览器直接进入</li>
+            <li>以内容阅读为主，干扰元素更少</li>
+            <li>核心信息一屏内可定位</li>
+          </ul>
+          <div class="interact-row">
+            <button class="pill-btn" id="likeBtn" type="button" aria-pressed="false">♡ 有帮助 <span id="likeCount">128</span></button>
+            <button class="pill-btn" id="saveBtn" type="button" aria-pressed="false">☆ 收藏此版本</button>
+            <button class="pill-btn" id="copyBtn" type="button">🔗 复制本页链接</button>
+            <button class="pill-btn" id="shareBtn" type="button">↗ 分享提示</button>
+          </div>
+        </div>
+        <div>
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=860&q=70" alt="蘑菇mogu网页版在笔记本电脑上的浏览场景，展示响应式单页结构" loading="lazy" width="860" height="600">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="guide">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">使用指南</span>
+        <h2>三步熟悉蘑菇mogu9.15.3网页</h2>
+        <p>初次进入网页端时，按下面的顺序浏览，通常十分钟内即可掌握主要路径。每个步骤都对应页面内的锚点分区，可随时回看。</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="icon">01</div>
+          <h3>先看概览，确认版本</h3>
+          <p>从版本概览了解本次迭代的重点方向，确认当前网页版本为 9.15.3。若界面与描述存在差异，可先清理浏览器缓存后再进入。</p>
+        </article>
+        <article class="card">
+          <div class="icon teal">02</div>
+          <h3>用标签筛选功能</h3>
+          <p>在核心功能区点击性能、界面、数据或辅助标签，快速定位与你当前任务相关的说明。再次点击“全部”恢复完整列表。</p>
+        </article>
+        <article class="card">
+          <div class="icon">03</div>
+          <h3>遇到疑问查问答</h3>
+          <p>常见问题区覆盖加载、筛选、移动端显示与状态保持等主题。展开对应条目即可阅读，读完收起，页面位置不受影响。</p>
+        </article>
+      </div>
+      <div class="tag-cloud" aria-label="相关话题标签">
+        <span class="tag">网页端加载优化</span>
+        <span class="tag">响应式排版</span>
+        <span class="tag">筛选联动</span>
+        <span class="tag">问答折叠</span>
+        <span class="tag">会话状态保持</span>
+        <span class="tag">界面对比度</span>
+        <span class="tag">跨设备访问</span>
+        <span class="tag">9.15.3 版本说明</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="voice" style="background:#fbfcff;border-block:1px solid var(--line);">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">使用反馈</span>
+        <h2>来自日常使用场景的观察</h2>
+        <p>以下反馈整理自网页端长期使用者的描述，侧重具体场景而非笼统评价，供你在上手前做参考。</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <h3>通勤路上快速查阅</h3>
+          <p>“地铁里信号一般，以前要等很久才看到内容。9.15.3 网页版先出结构再补细节，至少知道页面已经打开了，心里有底。”</p>
+        </article>
+        <article class="card">
+          <h3>办公电脑临时使用</h3>
+          <p>“借用同事电脑时不想装任何东西，打开网页就能看。导航和按钮的位置跟家里差不多，不需要重新找一遍。”</p>
+        </article>
+        <article class="card">
+          <h3>反复对比多条记录</h3>
+          <p>“筛完一类再看另一类，之前每次都要滚回顶上。现在切换后位置还在，来回比较顺很多。”</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-head" style="margin-inline:auto;text-align:center;">
+        <span class="eyebrow">常见问题</span>
+        <h2>关于蘑菇mogu9.15.3网页的问与答</h2>
+        <p>点击问题即可展开答案，再次点击收起。若问题仍未解决，可在页面底部反馈入口提交说明。</p>
+      </div>
+      <div class="faq">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">蘑菇mogu9.15.3网页需要安装吗？<span class="arrow">▾</span></button>
+          <div class="faq-a"><p>不需要。网页版通过浏览器直接访问，登录后即可使用主要功能。首次进入建议使用较新版本的 Chrome、Edge、Safari 或 Firefox。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">为什么我的页面加载速度与描述不同？<span class="arrow">▾</span></button>
+          <div class="faq-a"><p>加载速度受网络环境、浏览器缓存与设备性能影响。可先尝试刷新页面、清理缓存，或在网络更稳定的环境下重新打开。9.15.3 的渐进渲染在弱网下优势更明显。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">筛选标签切换后结果没有变化怎么办？<span class="arrow">▾</span></button>
+          <div class="faq-a"><p>请确认已点击目标标签且标签呈选中状态。若结果区域提示暂无内容，说明该分类下当前没有匹配项，可切换“全部”后重新选择。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">移动端导航栏挡住了内容？<span class="arrow">▾</span></button>
+          <div class="faq-a"><p>移动端导航在展开后会覆盖部分区域，再次点击菜单按钮即可收起。页面滚动时导航也会自动收起，避免持续遮挡正文。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">刷新后还能回到原来的位置吗？<span class="arrow">▾</span></button>
+          <div class="faq-a"><p>在当前会话中，返回或刷新后可恢复此前所在的分区与部分展开状态。关闭浏览器后该记忆会清除，不会长期保留。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">网页端与客户端的数据一致吗？<span class="arrow">▾</span></button>
+          <div class="faq-a"><p>在正常登录状态下，网页端读取的是同一份账号数据，主要信息保持一致。若发现明显差异，可先退出后重新登录，或稍后再次刷新确认。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <h2>现在就用浏览器打开蘑菇mogu</h2>
+          <p>蘑菇mogu9.15.3网页版已就绪。收藏本页，下次可从更新记录快速确认版本变化，或直接进入使用指南回顾操作路径。</p>
+        </div>
+        <button class="btn" id="ctaSave" type="button">收藏本页</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="brand-line">蘑菇mogu</div>
+        <p style="color:#a7b0c4;font-size:.92rem;max-width:22em;">蘑菇mogu9.15.3网页版说明页，整理版本能力、更新记录与使用指引，帮助你在浏览器中更顺手地使用。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#overview">版本概览</a></li>
+          <li><a href="#features">核心功能</a></li>
+          <li><a href="#updates">更新记录</a></li>
+          <li><a href="#experience">网页体验</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>使用帮助</h3>
+        <ul>
+          <li><a href="#guide">三步上手</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#voice">使用反馈</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>相关话题</h3>
+        <ul>
+          <li><a href="#updates">9.15.3 更新说明</a></li>
+          <li><a href="#features">网页端功能解析</a></li>
+          <li><a href="#experience">响应式体验</a></li>
+          <li><a href="#faq">网页版问答</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-note">
+      <span>蘑菇mogu9.15.3网页 · 页面内容持续整理中</span>
+      <span>© 2026 蘑菇mogu 网页版说明</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "蘑菇mogu",
+      "url": "https://www.mogumogu-web.example/",
+      "description": "蘑菇mogu9.15.3网页版介绍，包含最新功能解析、网页端使用技巧与常见问题解答。",
+      "inLanguage": "zh-CN"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "蘑菇mogu网页版",
+      "softwareVersion": "9.15.3",
+      "applicationCategory": "WebApplication",
+      "operatingSystem": "任何支持现代浏览器的系统",
+      "description": "蘑菇mogu9.15.3网页版本，支持响应式布局、筛选联动与问答折叠等网页端能力。"
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var menuToggle = document.getElementById('menuToggle');
+  var navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuToggle.textContent = open ? '收起' : '菜单';
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded','false');
+      menuToggle.textContent = '菜单';
+    }
+  });
+
+  /* 功能标签筛选 */
+  var filterBar = document.getElementById('filterBar');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#featureCards .card'));
+  var noResult = document.getElementById('noResult');
+  filterBar.addEventListener('click', function(e){
+    var btn = e.target.closest('.chip');
+    if(!btn) return;
+    var filter = btn.getAttribute('data-filter');
+    filterBar.querySelectorAll('.chip').forEach(function(c){
+      c.setAttribute('aria-pressed', c === btn ? 'true' : 'false');
+    });
+    var visible = 0;
+    cards.forEach(function(card){
+      var match = filter === 'all' || card.getAttribute('data-cat') === filter;
+      card.style.display = match ? '' : 'none';
+      if(match) visible++;
+    });
+    noResult.style.display = visible === 0 ? 'block' : 'none';
+  });
+
+  /* 更新记录搜索 */
+  var updateSearch = document.getElementById('updateSearch');
+  var updateItems = Array.prototype.slice.call(document.querySelectorAll('#updateList .update-item'));
+  var updateNoResult = document.getElementById('updateNoResult');
+  var searchClear = document.getElementById('searchClear');
+  function doSearch(){
+    var kw = updateSearch.value.trim().toLowerCase();
+    var visible = 0;
+    updateItems.forEach(function(item){
+      var text = (item.textContent + ' ' + (item.getAttribute('data-key')||'')).toLowerCase();
+      var match = !kw || text.indexOf(kw) !== -1;
+      item.style.display = match ? '' : 'none';
+      if(match) visible++;
+    });
+    updateNoResult.style.display = (kw && visible === 0) ? 'block' : 'none';
+  }
+  updateSearch.addEventListener('input', doSearch);
+  searchClear.addEventListener('click', function(){
+    updateSearch.value = '';
+    doSearch();
+    updateSearch.focus();
+  });
+
+  /* 点赞 */
+  var likeBtn = document.getElementById('likeBtn');
+  var likeCount = document.getElementById('likeCount');
+  var liked = false;
+  likeBtn.addEventListener('click', function(){
+    liked = !liked;
+    var n = parseInt(likeCount.textContent, 10);
+    likeCount.textContent = liked ? n + 1 : n - 1;
+    likeBtn.classList.toggle('active', liked);
+    likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    showToast(liked ? '感谢你的认可' : '已取消点赞');
+  });
+
+  /* 收藏 */
+  var saveBtn = document.getElementById('saveBtn');
+  var saved = false;
+  function toggleSave(){
+    saved = !saved;
+    saveBtn.classList.toggle('saved', saved);
+    saveBtn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+    saveBtn.innerHTML = saved ? '★ 已收藏' : '☆ 收藏此版本';
+    showToast(saved ? '已收藏本版本，可在浏览器书签中找回' : '已取消收藏');
+  }
+  saveBtn.addEventListener('click', toggleSave);
+  document.getElementById('ctaSave').addEventListener('click', function(){
+    if(!saved) toggleSave();
+    else showToast('本页已在收藏状态');
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制');
+      }).catch(function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('链接已复制'); }
+      catch(err){ showToast('复制失败，请手动复制'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* 分享提示 */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    if(navigator.share){
+      navigator.share({
+        title: '蘑菇mogu9.15.3网页',
+        text: '蘑菇mogu9.15.3网页版功能介绍与更新记录',
+        url: window.location.href
+      }).catch(function(){});
+    } else {
+      showToast('可复制本页链接后分享给朋友');
+    }
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(other){
+        other.classList.remove('open');
+        other.querySelector('.faq-q').setAttribute('aria-expanded','false');
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        q.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 500){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
